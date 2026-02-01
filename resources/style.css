@@ -1,0 +1,122 @@
+/* Base CSS Template */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;400;600&family=Playfair+Display:wght@600&family=Indie+Flower&family=Press+Start+2P&display=swap');
+
+:root {
+    --primary: {{PRIMARY}}; 
+    --accent: {{ACCENT}};
+    --glass: {{GLASS}};
+    --text-main: {{TEXT_COL}};
+    --btn-text: {{BTN_TEXT}};
+    --frame-bg: {{FRAME_BG}};
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+    font-family: 'Outfit', sans-serif; /* UI Font */
+    background: {{BG_GRAD}};
+    color: var(--text-main);
+    margin: 0;
+    position: fixed; 
+    width: 100%; height: 100dvh; 
+    overflow: hidden; 
+}
+
+.bg-animation {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+    background: {{ANIM_GRAD}};
+    opacity: 0.25;
+}
+
+/* Effect Container */
+#effects-canvas {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    pointer-events: none; z-index: 5;
+}
+
+#app-content { width: 100%; height: 100%; position: relative; }
+
+/* Transition Logic */
+.page {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    overflow-y: auto; padding: 20px; padding-bottom: 100px;
+    display: flex; flex-direction: column; align-items: center;
+    pointer-events: none;
+    scrollbar-width: none;
+    z-index: 1;
+}
+.page.active { pointer-events: auto; z-index: 10; }
+
+/* Inject Selected Transition CSS */
+{{TRANSITION_CSS}}
+
+.page-content-wrapper {
+    width: 100%; max-width: 600px; margin: auto;
+    background: var(--glass);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 24px; padding: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.theme-font { font-family: {{FONT_FAMILY}}; color: var(--accent); }
+
+.photo-frame {
+    position: relative; padding: 10px;
+    background: var(--frame-bg);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    border-radius: 12px; margin: 1.5rem auto;
+    transform: rotate(-2deg); transition: transform 0.3s ease;
+}
+.photo-frame:hover { transform: rotate(0deg) scale(1.02); }
+
+img {
+    display: block; width: 100%; height: auto;
+    max-height: 400px; object-fit: cover; border-radius: 8px;
+}
+
+.nav-container {
+    position: fixed; bottom: 20px; left: 0; width: 100%;
+    display: flex; justify-content: space-between; padding: 0 20px;
+    z-index: 50; pointer-events: none;
+}
+
+.nav-btn {
+    pointer-events: auto;
+    background: var(--accent); color: var(--btn-text);
+    border: none; padding: 12px 24px;
+    border-radius: 50px; font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0, 0.2);
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+.nav-btn.hidden { opacity: 0; pointer-events: none; }
+
+#login-screen {
+    position: fixed; inset: 0; z-index: 9999;
+    background: {{BG_GRAD}};
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px;
+}
+.login-box {
+    background: var(--glass); padding: 2.5rem; border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; width: 100%; max-width: 350px;
+    backdrop-filter: blur(10px);
+}
+input[type="password"] {
+    width: 100%; padding: 12px; margin: 15px 0;
+    border: 2px solid rgba(0,0,0,0.1); border-radius: 10px;
+    font-size: 1rem; outline: none; background: rgba(255,255,255,0.9);
+}
+input[type="password"]:focus { border-color: var(--accent); }
+
+.wish-from { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-main); opacity: 0.7; margin-bottom: 0.5rem; display: block; font-weight: 600; }
+
+/* Music Control */
+#music-control {
+    position: fixed; top: 20px; right: 20px; z-index: 60;
+    background: var(--glass); padding: 8px; border-radius: 50%;
+    cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+}
